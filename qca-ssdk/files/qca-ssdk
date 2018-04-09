@@ -22,7 +22,7 @@ side="wan lan"
 qwan="1 3 2 0 5 7 6 4"
 qlan="0 1 2 3 4 5 6 7"
 
-function create_war_acl_rules(){
+create_war_acl_rules(){
 	for lw in $side
 	do
 		#echo $lw
@@ -43,13 +43,13 @@ function create_war_acl_rules(){
 		do
 			for qid in $queue
 			do
-				cmd="ssdk_sh acl rule add $listid $ruleid  1 n 0 0"
+				cmd="ssdk_sh acl rule add $listid $ruleid 1"
 				#echo $cmd
 				if [ "$rt" == "ip4" ];then
-					cmd="$cmd ip4 n n n n n n n n n n n n n n n n n n n n n n n n n n n n n"
+					cmd="$cmd ip4 n n n n n n n n n n n n n n n n n n n n"
 					#echo $cmd
 				else
-					cmd="$cmd ip6 n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n"
+					cmd="$cmd ip6 n n n n n n n n n n n n n n n n n n n n"
 					#echo $cmd
 				fi
 				if [ $ruleid -le 3 ];then
@@ -66,7 +66,7 @@ function create_war_acl_rules(){
 					cmd="$cmd n"
 				fi
 				p=$((ruleid/2))
-				cmd="$cmd y mask $((ruleid%2)) 0x1 y mask $((p%2)) 0x1 n n n n n n n n n n n n n n n y n n n n n n n y $qid n n 0 0 n n n n n n n n n n n n n n n n n n n n"
+				cmd="$cmd y mask $((ruleid%2)) 0x1 y mask $((p%2)) 0x1 n n n n n y n n n n n n n y $qid n n 0 0 n n n n n n n n n n n n n"
 				#echo $cmd
 				$cmd
 				ruleid=`expr $ruleid + 1`
@@ -76,7 +76,7 @@ function create_war_acl_rules(){
 	done
 }
 
-function create_war_cosmap(){
+create_war_cosmap(){
 	ssdk_sh cosmap pri2q set 0 0
 	ssdk_sh cosmap pri2q set 1 0
 	ssdk_sh cosmap pri2q set 2 0
@@ -95,7 +95,7 @@ function create_war_cosmap(){
 	ssdk_sh cosmap pri2ehq set 7 1
 }
 
-function delete_war_acl_rules(){
+delete_war_acl_rules(){
 	for lw in $side
 	do
 		#echo $lw
@@ -123,7 +123,7 @@ function delete_war_acl_rules(){
 	done
 }
 
-function delete_war_cosmap(){
+delete_war_cosmap(){
 	ssdk_sh cosmap pri2q set 0 0
 	ssdk_sh cosmap pri2q set 1 0
 	ssdk_sh cosmap pri2q set 2 1
