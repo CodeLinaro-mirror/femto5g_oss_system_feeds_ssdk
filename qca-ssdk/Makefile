@@ -49,6 +49,12 @@ define KernelPackage/qca-ssdk-hnat/Description
 This package contains a qca-ssdk-hnat driver for QCA chipset
 endef
 
+ifeq ($(CONFIG_TARGET_ipq),y)
+subtarget:=$(SUBTARGET)
+else
+subtarget:=ipq806x
+endif
+
 GCC_VERSION=$(shell echo "$(CONFIG_GCC_VERSION)" | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
 ifeq ($(GCC_VERSION), 4.8)
 GCC_VERSION=4.8.3
@@ -79,6 +85,10 @@ ifeq ($(LOCAL_VARIANT),hnat)
 ifeq ($(CONFIG_TARGET_ar71xx),)
     QCASSDK_CONFIG_OPTS+= RFS_FEATURE=enable
 endif
+endif
+
+ifneq (, $(findstring $(subtarget), ipq807x ipq807x_64))
+    QCASSDK_CONFIG_OPTS+= PTP_FEATURE=enable
 endif
 
 ifeq ($(CONFIG_TARGET_ipq806x_QSDK_Standard),)
