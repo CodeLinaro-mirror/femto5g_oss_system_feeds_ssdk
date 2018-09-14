@@ -144,13 +144,13 @@ delete_war_cosmap(){
 
 start() {
 	#The following commands should be uncommented to enable EDMA WAR
-	#create_war_cosmap
-	#ssdk_sh acl status set enable
-	#create_war_acl_rules
+	create_war_cosmap
+	ssdk_sh acl status set enable
+	create_war_acl_rules
 }
 
 stop() {
 	#The following commands should be uncommented to disable EDMA WAR
-	#delete_war_acl_rules
-	#delete_war_cosmap
+	delete_war_acl_rules
+	delete_war_cosmap
 }
