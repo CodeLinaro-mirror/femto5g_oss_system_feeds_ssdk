@@ -128,6 +128,15 @@ define Build/Compile
 	$(MAKE) -C $(PKG_BUILD_DIR) $(strip $(QCASSDK_CONFIG_OPTS))
 endef
 
+define KernelPackage/qca-ssdk-nohnat/install
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(INSTALL_BIN) ./files/qca-ssdk $(1)/etc/init.d/qca-ssdk
+endef
+
+define KernelPackage/qca-ssdk-hnat/install
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(INSTALL_BIN) ./files/qca-ssdk $(1)/etc/init.d/qca-ssdk
+endef
 
 $(eval $(call KernelPackage,qca-ssdk-nohnat))
 $(eval $(call KernelPackage,qca-ssdk-hnat))
