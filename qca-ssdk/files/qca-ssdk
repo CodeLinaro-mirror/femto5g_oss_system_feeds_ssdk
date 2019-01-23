@@ -147,10 +147,12 @@ start() {
 	#create_war_cosmap
 	#ssdk_sh acl status set enable
 	#create_war_acl_rules
+	echo starting
 }
 
 stop() {
 	#The following commands should be uncommented to disable EDMA WAR
 	#delete_war_acl_rules
 	#delete_war_cosmap
+	echo stoping
 }
