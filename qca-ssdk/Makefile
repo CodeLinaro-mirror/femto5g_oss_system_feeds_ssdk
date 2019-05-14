@@ -99,10 +99,6 @@ endif
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=disable
 endif
 
-ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64))
-    QCASSDK_CONFIG_OPTS+= RUMI_FEATURE=enable
-endif
-
 ifeq ($(CONFIG_TARGET_ipq806x_QSDK_Standard),)
     QCASSDK_CONFIG_OPTS+= HK_CHIP=enable
 endif
