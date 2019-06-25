@@ -87,12 +87,16 @@ ifeq ($(CONFIG_TARGET_ar71xx),)
 endif
 endif
 
-ifneq (, $(findstring $(subtarget), ipq807x ipq807x_64))
+ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64 ipq807x ipq807x_64))
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=enable
 endif
 
-ifneq (, $(findstring $(PROFILE), QSDK_256 QSDK_512))
+ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512))
+ifneq (, $(findstring $(subtarget), ipq807x ipq807x_64))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=HPPE
+else ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64))
+    QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
+endif
     QCASSDK_CONFIG_OPTS+= MINI_SSDK=enable
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=disable
 endif
