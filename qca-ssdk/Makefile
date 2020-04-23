@@ -93,6 +93,8 @@ ifneq (, $(findstring $(subtarget), ipq807x ipq807x_64))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=HPPE
 else ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
+else ifneq (, $(findstring $(subtarget), ipq50xx ipq50xx_64))
+    QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
 endif
     QCASSDK_CONFIG_OPTS+= MINI_SSDK=enable
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=disable
