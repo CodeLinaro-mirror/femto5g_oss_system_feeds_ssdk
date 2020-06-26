@@ -96,13 +96,12 @@ else ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
 else ifneq (, $(findstring $(subtarget), ipq50xx ipq50xx_64))
     QCASSDK_CONFIG_OPTS+= ISISC_ENABLE=enable
-ifeq ($(CONFIG_TARGET_ipq_ipq50xx_QSDK_16M),y)
-    QCASSDK_CONFIG_OPTS+= ISISC_ENABLE=disable
-else ifeq ($(CONFIG_TARGET_ipq_ipq50xx_64_QSDK_16M),y)
-    QCASSDK_CONFIG_OPTS+= ISISC_ENABLE=disable
-endif
-    QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
+ifneq ($(CONFIG_TARGET_ipq_ipq50xx_QSDK_16M),y)
+ifneq ($(CONFIG_TARGET_ipq_ipq50xx_64_QSDK_16M),y)
+    QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
+endif
+endif
 endif
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=disable
 endif
