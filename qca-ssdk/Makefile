@@ -49,7 +49,7 @@ endef
 ifeq ($(CONFIG_TARGET_ipq),y)
 subtarget:=$(SUBTARGET)
 else
-subtarget:=ipq806x
+subtarget:=$(CONFIG_TARGET_BOARD)
 endif
 
 GCC_VERSION=$(shell echo "$(CONFIG_GCC_VERSION)" | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
@@ -84,17 +84,17 @@ ifeq ($(CONFIG_TARGET_ar71xx),)
 endif
 endif
 
-ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64 ipq807x ipq807x_64))
+ifneq (, $(findstring $(subtarget), "ipq60xx" "ipq60xx_64" "ipq807x" "ipq807x_64"))
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=enable
 endif
 
 ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512)$(CONFIG_LOWMEM_FLASH))
     QCASSDK_CONFIG_OPTS+= MINI_SSDK=enable
-ifneq (, $(findstring $(subtarget), ipq807x ipq807x_64))
+ifneq (, $(findstring $(subtarget), "ipq807x" "ipq807x_64"))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=HPPE
-else ifneq (, $(findstring $(subtarget), ipq60xx ipq60xx_64))
+else ifneq (, $(findstring $(subtarget), "ipq60xx" "ipq60xx_64"))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
-else ifneq (, $(findstring $(subtarget), ipq50xx ipq50xx_64))
+else ifneq (, $(findstring $(subtarget), "ipq50xx" "ipq50xx_64"))
     QCASSDK_CONFIG_OPTS+= ISISC_ENABLE=enable
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
 ifeq (, $(CONFIG_LOWMEM_FLASH))
