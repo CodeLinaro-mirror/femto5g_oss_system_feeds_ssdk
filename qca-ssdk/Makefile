@@ -98,7 +98,9 @@ else ifneq (, $(findstring $(subtarget), "ipq50xx" "ipq50xx_64"))
     QCASSDK_CONFIG_OPTS+= ISISC_ENABLE=enable
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
 ifeq (, $(CONFIG_LOWMEM_FLASH))
+ifeq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256))
     QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
+endif
 endif
 endif
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=disable
