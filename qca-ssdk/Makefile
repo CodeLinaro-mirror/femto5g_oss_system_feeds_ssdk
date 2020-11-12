@@ -84,6 +84,10 @@ ifeq ($(CONFIG_TARGET_ar71xx),)
 endif
 endif
 
+ifneq (, $(findstring $(subtarget), "ipq90xx" "ipq90xx_32"))
+    QCASSDK_CONFIG_OPTS+= CHIP_TYPE=APPE
+endif
+
 ifneq (, $(findstring $(subtarget), "ipq60xx" "ipq60xx_64" "ipq807x" "ipq807x_64"))
     QCASSDK_CONFIG_OPTS+= PTP_FEATURE=enable
 endif
