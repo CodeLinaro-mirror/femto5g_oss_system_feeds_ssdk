@@ -84,7 +84,7 @@ ifeq ($(CONFIG_TARGET_ar71xx),)
 endif
 endif
 
-ifneq (, $(findstring $(subtarget), "ipq90xx" "ipq90xx_32"))
+ifneq (, $(findstring $(subtarget), "ipq95xx" "ipq95xx_32"))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=APPE
 endif
 
