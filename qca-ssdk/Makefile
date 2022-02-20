@@ -103,6 +103,7 @@ endif
 
 ifneq (, $(findstring $(hal_arch), "ipq95xx"))
     QCASSDK_CONFIG_OPTS+= CHIP_TYPE=APPE
+    QCASSDK_CONFIG_OPTS+= MHT_ENABLE=enable
 endif
 
 ifneq (, $(findstring $(hal_arch), "ipq60xx" "ipq807x" "ipq95xx"))
