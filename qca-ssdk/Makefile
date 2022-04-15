@@ -111,6 +111,8 @@ else ifneq (, $(findstring $(hal_arch), "ipq60xx"))
 	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
 else ifneq (, $(findstring $(hal_arch), "ipq50xx"))
 	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
+else ifneq (, $(findstring $(hal_arch), "ipq53xx"))
+	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MPPE
 endif
 
 ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512)$(CONFIG_LOWMEM_FLASH))
