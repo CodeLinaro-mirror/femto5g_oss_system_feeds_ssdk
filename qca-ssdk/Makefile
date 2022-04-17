@@ -60,7 +60,8 @@ endef
 
 define KernelPackage/qca-ssdk-hnat
 $(call KernelPackage/qca-ssdk/default-nohnat)
-  DEPENDS:=@TARGET_ipq_ipq40xx||TARGET_ipq40xx||TARGET_ar71xx||TARGET_ipq806x +kmod-ipt-extra +kmod-ipt-filter +(TARGET_ipq806x||TARGET_ipq):kmod-qca-rfs +kmod-ppp
+  DEPENDS:=@TARGET_ipq_ipq40xx||TARGET_ipq40xx||TARGET_ar71xx||TARGET_ipq806x +kmod-ipt-extra \
+	  +kmod-ipt-filter +(TARGET_ipq806x||TARGET_ipq):kmod-qca-rfs +kmod-ppp
   TITLE+= (hnat)
   VARIANT:=hnat
 endef
@@ -103,37 +104,23 @@ ifeq ($(LOCAL_VARIANT),hnat)
 endif
 
 ifneq (, $(findstring $(hal_arch), "ipq95xx"))
-    QCASSDK_CONFIG_OPTS+= CHIP_TYPE=APPE
-    QCASSDK_CONFIG_OPTS+= MHT_ENABLE=enable
-endif
-
-ifneq (, $(findstring $(hal_arch), "ipq60xx" "ipq807x" "ipq95xx"))
-    QCASSDK_CONFIG_OPTS+= PTP_FEATURE=enable
+	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=APPE
+else ifneq (, $(findstring $(hal_arch), "ipq807x"))
+	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=HPPE
+else ifneq (, $(findstring $(hal_arch), "ipq60xx"))
+	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
+else ifneq (, $(findstring $(hal_arch), "ipq50xx"))
+	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
 endif
 
 ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512)$(CONFIG_LOWMEM_FLASH))
 	QCASSDK_CONFIG_OPTS+= MINI_SSDK=enable
-
-	ifneq (, $(findstring $(hal_arch), "ipq807x"))
-		QCASSDK_CONFIG_OPTS+= CHIP_TYPE=HPPE
-	else ifneq (, $(findstring $(hal_arch), "ipq60xx"))
-		QCASSDK_CONFIG_OPTS+= CHIP_TYPE=CPPE
-	else ifneq (, $(findstring $(hal_arch), "ipq50xx"))
-		QCASSDK_CONFIG_OPTS+= ISISC_ENABLE=enable
-		QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MP
-
-		ifeq (, $(CONFIG_LOWMEM_FLASH))
-			ifeq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256))
-				QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
-			endif
+	#Disable MINI_SSDK on MP 512 profile
+	ifneq (, $(findstring $(hal_arch), "ipq50xx"))
+		ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 512))
+			QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
 		endif
 	endif
-
-	QCASSDK_CONFIG_OPTS+= PTP_FEATURE=disable
-endif
-
-ifeq ($(CONFIG_TARGET_ipq806x_QSDK_Standard),)
-	QCASSDK_CONFIG_OPTS+= HK_CHIP=enable
 endif
 
 define Build/InstallDev
