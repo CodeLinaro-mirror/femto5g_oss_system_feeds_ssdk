@@ -123,6 +123,9 @@ ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512)$(CONFIG_LOWMEM_
 			QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
 		endif
 	endif
+	ifeq ($(CONFIG_LOWMEM_FLASH),y)
+		QCASSDK_CONFIG_OPTS+= LOWMEM_FLASH=enable
+	endif
 endif
 
 define Build/InstallDev
