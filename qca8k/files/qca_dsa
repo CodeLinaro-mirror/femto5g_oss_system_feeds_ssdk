@@ -1,0 +1,61 @@
+# Copyright (c) 2023, Qualcomm Innovation Center, Inc. All rights reserved.
+#
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose with or without fee is hereby granted, provided that the above
+# copyright notice and this permission notice appear in all copies.
+#
+# THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+# WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+# ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+# ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+# OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+
+#!/bin/sh
+
+load_qca8k() {
+	local kernel_version=$(uname -r)
+
+	[ -e "/lib/modules/$kernel_version/qca8k.ko" ] && {
+		[ -d /sys/module/qca8k ] || insmod qca8k
+	}
+
+}
+
+unload_qca8k() {
+	[ -d /sys/module/qca8k ] && rmmod qca8k
+}
+
+ppe_fdb_learn_disable() {
+	chip_ver=`ssdk_sh debug reg get 0 4 | grep Data | tr -d 'SSDK Init OK![Data]:'`
+	if [ "$chip_ver" = "0x1500" ] || [ "$chip_ver" = "0x1501" ]; then
+		echo 0 >> /sys/ssdk/dev_id
+		ssdk_sh fdb portlearn set 1 disable
+		ssdk_sh fdb entry flush 0
+	fi
+}
+
+ppe_fdb_learn_enable() {
+	chip_ver=`ssdk_sh debug reg get 0 4 | grep Data | tr -d 'SSDK Init OK![Data]:'`
+	if [ "$chip_ver" = "0x1500" ] || [ "$chip_ver" = "0x1501" ]; then
+		echo 0 >> /sys/ssdk/dev_id
+		ssdk_sh fdb portlearn set 1 enable
+		ssdk_sh fdb entry flush 0
+	fi
+}
+
+cmd=$1
+
+if [[ $cmd = "start" ]]
+then
+	ppe_fdb_learn_disable
+	load_qca8k
+fi
+
+if [[ $cmd = "stop" ]]
+then
+	unload_qca8k
+	ppe_fdb_learn_enable
+fi
