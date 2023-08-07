@@ -129,6 +129,11 @@ ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512)$(CONFIG_LOWMEM_
 	ifeq ($(CONFIG_LOWMEM_FLASH),y)
 		QCASSDK_CONFIG_OPTS+= LOWMEM_FLASH=enable
 	endif
+	ifneq (, $(findstring $(hal_arch), "ipq53xx"))
+		ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256))
+			QCASSDK_CONFIG_OPTS += LOWMEM_256=enable
+		endif
+	endif
 endif
 
 define Build/InstallDev
