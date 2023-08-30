@@ -263,8 +263,19 @@ ssdk_dependency() {
 	done
 }
 
+mac_check_init() {
+	local part=`findfs PARTLABEL=0:ART`
+	local v=`hexdump -n 6 -v -e '/1 "%02x:"' $part`
+	local mac=${v:0:17}
+	if [ "$mac" = "00:00:00:00:00:00" ]; then
+		eco "setting mac"
+		setmac -n 6 `cat /sys/devices/soc0/serial_number`
+	fi
+}
+
 start() {
 	ssdk_dependency
+	mac_check_init
 	chip_ver=`ssdk_sh debug reg get 0 4 | grep Data | tr -d 'SSDK Init OK![Data]:'`
 	#The following commands should be uncommented to enable EDMA WAR
 	if [ "$chip_ver" = "0x1401" ]; then
